@@ -1,7 +1,7 @@
 # Paper draft
 
-`main.tex` is an IEEE conference paper (IEEEtran, double-blind: no author names). It has 5 figures and 3 tables and is about
-4,100 words, which should come to roughly 6.5-7.5 pages in two columns. **It has not been compiled on this machine (no TeX
+`main.tex` is an IEEE conference paper (IEEEtran, double-blind: no author names). It has 6 figures and 3 tables and is about
+5,000 words including captions, which should come to roughly 6.5-8 pages in two columns (measure it on Overleaf; trim if over the limit). **It has not been compiled on this machine (no TeX
 installed); `check_tex.py` only checks structure** (environments, citations, references, figure files).
 
 ## Compile (Overleaf, free)

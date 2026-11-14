@@ -23,6 +23,15 @@ if cited - items:
 if items - cited:
     problems.append(f"bibitem never cited: {sorted(items - cited)}")
 
+in_tab = False
+for n, line in enumerate(body.split("\n"), 1):
+    if "\\begin{tabular}" in line:
+        in_tab = True
+    if "\\end{tabular}" in line:
+        in_tab = False
+    if not in_tab and re.search(r"(?<!\\)&", line):
+        problems.append(f"line {n}: '&' outside a table")
+
 labels = set(re.findall(r"\\label\{([^}]*)\}", body))
 refs = set(re.findall(r"\\(?:eq)?ref\{([^}]*)\}", body))
 if refs - labels:

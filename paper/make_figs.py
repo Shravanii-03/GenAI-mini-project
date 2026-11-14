@@ -176,4 +176,33 @@ ax2.spines[["top"]].set_visible(False)
 fig.tight_layout(pad=0.3)
 fig.savefig(os.path.join(OUT, "fig_road.pdf"))
 plt.close(fig)
+# ------------------------------------------------------------- fig_pipeline
+fig, ax = plt.subplots(figsize=(3.45, 2.05))
+ax.set_xlim(0, 1)
+ax.set_ylim(0, 1)
+ax.axis("off")
+bw, bh = 0.225, 0.26
+xs4 = [0.01, 0.26, 0.51, 0.76]
+top = [("requirement\n(plain English)", "white"),
+       ("timing spec\nLLM + RAG or\nregex baseline", "white"),
+       ("conformance:\nbound vs\ndeadline", "0.9"),
+       ("red team\nattacks from\nall families", "white")]
+bottom = [("blue team:\nverified rules,\ndeploy check", "white"),
+          ("red team again\n(residual risk)", "white"),
+          ("defence\nassessment", "0.9"),
+          ("evidence bundle,\nre-run by\nan auditor", "0.92")]
+for (t, fc), x in zip(top, xs4):
+    box(ax, x, 0.68, bw, bh, t, fc=fc, fs=5.0)
+for (t, fc), x in zip(bottom, xs4):
+    box(ax, x, 0.20, bw, bh, t, fc=fc, fs=5.0)
+for i in range(3):
+    arrow(ax, xs4[i] + bw, 0.81, xs4[i + 1], 0.81)
+    arrow(ax, xs4[i] + bw, 0.33, xs4[i + 1], 0.33)
+ax.plot([xs4[3] + bw / 2, xs4[3] + bw / 2], [0.68, 0.58], color="black", lw=0.7)
+ax.plot([xs4[3] + bw / 2, xs4[0] + bw / 2], [0.58, 0.58], color="black", lw=0.7)
+arrow(ax, xs4[0] + bw / 2, 0.58, xs4[0] + bw / 2, 0.46)
+ax.text(0.5, 0.06, "auditor re-runs 20 checks per bundle; tamper tests", ha="center", fontsize=5.0,
+        style="italic")
+fig.savefig(os.path.join(OUT, "fig_pipeline.pdf"), bbox_inches="tight", pad_inches=0.02)
+plt.close(fig)
 print("wrote", sorted(os.listdir(OUT)))
