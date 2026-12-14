@@ -20,7 +20,7 @@
 \maketitle
 
 \begin{abstract}
-Software-defined vehicles move safety functions onto shared networks, so an attacker who only delays or distorts messages can consume the time budget a function needs. Intrusion-detection scores such as recall and F1 do not say whether protection arrives before the \emph{point of no return}, the last instant at which a collision can still be avoided. We study this for an emergency-braking chain on classical CAN and make four contributions. (i)~An attack-aware worst-case bound on the obstacle-to-brake latency, from CAN response-time analysis with bounded-budget attacker streams, compared with an exact closed-form point of no return. It was never violated in more than 44{,}000 simulated runs or by 350 adversarial searches, which also exposed flaws in earlier versions. (ii)~A defence assessment (radar failover, a gateway guard, message authentication with a fail-safe watchdog) by the share of the attack space that still causes a collision, with one fresh scenario per sampled attack. (iii)~An audited pipeline from a plain-English requirement to an evidence bundle that an independent auditor re-runs; it shows that a 100\,ms braking requirement is met in every simulated benign run but cannot be proven (the smallest provable deadline is about 150\,ms). (iv)~Checks against real traffic from two vehicles, a physics simulator and an embedded C port. With all defences, a dual-sensor forgery still causes a collision in 4.3\% of the attack space, and a flood from a node already on the safety bus (about 25\%) and an attacker holding the signing key (about 43\%) are not stopped at all. A detector with F1 0.95 flags only 63\% of attack-induced hazards in time. The evidence is an emulation with assumed timings; we state what the real-data checks do and do not support, including two negative results.
+Software-defined vehicles move safety functions onto shared networks, so an attacker who only delays or distorts messages can consume the time budget a function needs. Intrusion-detection scores such as recall and F1 do not say whether protection arrives before the \emph{point of no return}, the last instant at which a collision can still be avoided. We study this for an emergency-braking chain on classical CAN and make four contributions. (i)~An attack-aware worst-case bound on the obstacle-to-brake latency, from CAN response-time analysis with bounded-budget attacker streams, compared with an exact closed-form point of no return. It was never violated in more than 44{,}000 simulated runs or by 350 adversarial searches, which also exposed flaws in earlier versions. On the same attacked runs, the standard analysis without a threat model calls 671 of 1{,}083 colliding cases safe; ours calls none safe, at the cost of proving fewer cases safe. (ii)~A defence assessment (radar failover, a gateway guard, message authentication with a fail-safe watchdog) by the share of the attack space that still causes a collision, with one fresh scenario per sampled attack. (iii)~An audited pipeline from a plain-English requirement to an evidence bundle that an independent auditor re-runs; it shows that a 100\,ms braking requirement is met in every simulated benign run but cannot be proven (the smallest provable deadline is about 150\,ms). (iv)~Checks against real traffic from two vehicles, a physics simulator and an embedded C port. With all defences, a dual-sensor forgery still causes a collision in 4.3\% of the attack space, and a flood from a node already on the safety bus (about 25\%) and an attacker holding the signing key (about 43\%) are not stopped at all. A detector with F1 0.95 flags only 63\% of attack-induced hazards in time. The evidence is an emulation with assumed timings; we state what the real-data checks do and do not support, including two negative results.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -172,6 +172,31 @@ fused & 0.90 & 0.01 & 0.95 & 0.63 \\
 \textbf{Tightness.} The median bound is 1.5--2.1$\times$ the observed latency (95th percentile 2--10$\times$, largest for spoofing families), since it stacks worst-case compute times and uses the critical instant. Consequently about 31\% of tight scenarios have a point of no return below even the benign bound (140\,ms in the headline case), and nothing can be certified for them. For the five families that failover handles, 68.5\% of sampled attacks are proven safe and 31.5\% are unknown; for the same attacks the simulation shows 0\% hazards. For floods, 30.3\% are proven safe, 26.7\% hazardous and 43.1\% unknown.
 
 \textbf{Headline.} In the scenario of Fig.~\ref{fig:bound}, a flood starting at the obstacle is proven safe up to 400\,ms at $\le$3000 frames/s, up to 184\,ms at 4000 frames/s and up to 122\,ms at 6000 frames/s.
+
+\textbf{What the bound adds over the standard analysis.} We judged the same 6{,}480 attacked runs per perception policy with three analyses (Table~\ref{tab:baseline}): the usual CAN response-time bound with compute worst cases, which does not model attackers; that bound with the flooding node added as one more periodic stream; and ours. Without failover the standard analysis declares 671 of 1{,}083 colliding runs \emph{safe}, and adding the flooder still leaves 557, because forged, delayed and dropped frames are invisible to it. Ours declares none safe and is never exceeded. The price is conservatism: ours proves fewer instances safe (36.0\% against 58.1\%). For constant-rate floods alone the simple extension is nearly enough (1 violation in 720 runs), so the gain comes from the other attack classes and the backlog cases.
+
+\begin{table}[t]
+\caption{Standard and attack-aware analysis on the same attacked runs (6{,}480 per policy).}
+\label{tab:baseline}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Analysis & Bound exceeded & Colliding runs & Proven safe \\
+ & (runs) & called safe & (correctly) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{No failover} (1{,}083 colliding runs)} \\
+standard & 1{,}141 & 671 & 58.1\% \\
+standard + flooder & 950 & 557 & 55.9\% \\
+attack-aware (ours) & 0 & 0 & 36.0\% \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Radar failover} (494 colliding runs)} \\
+standard & 527 & 329 & 63.4\% \\
+standard + flooder & 336 & 216 & 61.2\% \\
+attack-aware (ours) & 0 & 0 & 55.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Q3: what the defences close and what remains}
 \begin{figure}[t]

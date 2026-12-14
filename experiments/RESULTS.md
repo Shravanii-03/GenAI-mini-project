@@ -533,6 +533,27 @@ inconclusive**, and the reasons are part of the result.
   events in a short window), a real record of DoS burst length, and an honest negative result on validating the flood bound with
   lossy logs. What it does not add: a validation of the bound's tightness, or a false-trigger rate for injection attacks.
 
+## E19 - the attack-aware bound against the standard analysis (`experiments/e19_baseline_comparison.py --scenarios 6 --samples 120`)
+
+The attacked runs of E10 (9 families x 720 samples per perception policy, one fresh scenario each) judged by three analyses.
+`standard` = CAN response-time analysis plus compute worst cases with no attacker model; `standard+flooder` = the same with a
+flooding node added as one periodic higher-priority stream (changes only the two constant-rate flood families); `attack-aware` = ours.
+
+| perception | analysis | bound exceeded | colliding runs called safe | proven safe |
+|---|---|---|---|---|
+| no failover (1,083 colliding) | standard | 1,141 | 671 | 58.1% |
+| | standard+flooder | 950 | 557 | 55.9% |
+| | attack-aware | **0** | **0** | 36.0% |
+| radar failover (494 colliding) | standard | 527 | 329 | 63.4% |
+| | standard+flooder | 336 | 216 | 61.2% |
+| | attack-aware | **0** | **0** | 55.2% |
+
+* The gain is soundness under attack; the price is conservatism (fewer instances proven safe, most for gateway delay: 12.9% against 53.8%).
+* For constant-rate floods the simple extension is nearly enough (1 violation in 720 DoS runs, no false safe); the difference comes from
+  forged, delayed and dropped frames, which the standard analysis cannot express.
+* The standard analysis is not designed for attackers, so this shows what certifying without a threat model misses; it is not a
+  comparison with another attack-aware method (we found none for this setting in the work we reviewed).
+
 ## Evidence chain and pipeline (`python -m sdv`, `sdv/evidence`)
 
 * One command takes a requirement in plain English through spec extraction, red team, blue team, a second red
