@@ -1,6 +1,6 @@
 # Paper draft
 
-`main.tex` is an IEEE conference paper (IEEEtran, double-blind: no author names). It has 6 figures and 3 tables and is about
+`main.tex` is an IEEE conference paper (IEEEtran, double-blind: no author names). It has 6 figures and 4 tables and is about
 5,000 words including captions, which should come to roughly 6.5-8 pages in two columns (measure it on Overleaf; trim if over the limit). **It has not been compiled on this machine (no TeX
 installed); `check_tex.py` only checks structure** (environments, citations, references, figure files).
 
@@ -21,7 +21,8 @@ python paper/check_tex.py        # static checks on main.tex
 and `latest_safe_latency_ms`; the others are copied from `experiments/RESULTS.md` (E12, E13 run 4, E15).
 
 ## Before you submit (checklist)
-* Check the bibliography details against the sources (a few entries have no volume/venue because I could not verify them: the 2023
-  Akowuah et al. paper, the Zhang dissertation's first name, the ROAD authors, the 2026 Applied Sciences article).
+* Bibliography: 13 of 16 entries were checked against publisher metadata or the source page on 14 Dec 2026. Check yourself: the NHTSA report
+  (stachowski2019), the CARLA page range and the AUTOSAR entry.
+* Read the abstracts of the security-aware timing papers (lin2013, xie2023) and SAIDuCANT; only abstracts or titles were read.
 * Confirm the venue's page limit, template, double-blind rules and whether the PDF must pass IEEE PDF eXpress.
 * Do not submit the same work to a second venue.
